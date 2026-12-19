@@ -1,15 +1,15 @@
 import mongoose from "mongoose"
 
-export const signUpSchema = new mongoose.schema({
+ const loginSchema = new mongoose.Schema({
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
     password: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     }
 })
+
+export const login = mongoose.model("login", loginSchema)
 
