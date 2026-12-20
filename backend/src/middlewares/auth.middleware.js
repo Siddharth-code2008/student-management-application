@@ -4,6 +4,10 @@ import jwt from "jsonwebtoken"
 const checkToken =  (req, res, next)=>{
 
    const authHeader = req.headers.authorization;
+   
+   if(!authHeader){
+    return res.status(400).json({message: "authHeader is not have token "})
+   }
 
    const token = authHeader.split(" ")[1];
 
