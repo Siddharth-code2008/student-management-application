@@ -2,8 +2,7 @@ import React from 'react'
 import Navbar from "../components/navbar.jsx"
 import { useState } from 'react'
 
-const todo = () => {
-
+const Todo = () => {
 
     const[task, setTasks] =  useState(false)
 
@@ -27,7 +26,6 @@ const todo = () => {
         setTaskDesc(e.target.value )
 
     }
-
     
     const [arrayOfTask, setArrayOfTask] = useState([])
 
@@ -42,8 +40,6 @@ const todo = () => {
     ])}
 
     const draggable = (e)=>{e.preventDefault()} 
-
-   
 
     const findTodoTask=  arrayOfTask.filter((todoTask)=> todoTask.status == "todo" )
     const findInProgressTask=  arrayOfTask.filter((inProgressTask)=> inProgressTask.status == "inProgress" )
@@ -69,8 +65,6 @@ const todo = () => {
 
     const [draggedId, setdraggedId] = useState("")
 
-
-
    const draggedFunctionality = (status) => {
 
     setArrayOfTask(arrayOfTask.map((task) => {
@@ -89,6 +83,13 @@ const todo = () => {
     }));
 
 }
+    const deleteTask = (id)=>{
+
+        setArrayOfTask(arrayOfTask.filter((delTask)=>{
+            return delTask.id !== id
+        }))
+    }
+
 
   return (
     <div className='w-full' >
@@ -96,7 +97,7 @@ const todo = () => {
         <div className='flex flex-row justify-between p-2'>
             <div className='flex bg-white rounded  min-h-[80vh]  w-[20vw]'></div>
 
-            <div className='flex flex-col p-2 w-[80vw]'>
+            <div className='flex flex-col  p-2 w-[80vw]'>
                 
                 <div className='flex justify-between  w-full '>
                     <p className='text-3xl font-bold'>Task Manager</p>
@@ -104,16 +105,26 @@ const todo = () => {
                     
                 </div>
 
-                <div className='flex rounded mt-2 h-[80vh] p-3 bg-white gap-5  flex-row justify-between  w-full '>
+                <div className='flex rounded mt-2 h-[80vh] p-4 bg-white gap-5  flex-row justify-between  w-full '>
 
                     <div onDragOver={draggable} onDrop={()=>{displayTaskTodo(), draggedFunctionality("todo")}}  className='border-2  w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
-                        <p className='flex px-2 w- py-1 justify-center mb-3 bg-red-200 text-red-800 rounded-xl'>To Do</p>
+
+                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-red-200 rounded-xl  w-full'>
+                            <p className='flex px-2 text-red-800'>To Do</p>
+                            <p>{findTodoTask.length}</p>
+                        </div>
                         {showTaskTodo && 
                         findTodoTask.map((newTask)=>{
                         return <div draggable={true}  onDragStart={()=>{
                             setdraggedId(newTask.id)
-                        }}  className='flex p-2 mb-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
-                            <p className='text-2xl'>{newTask.taskName}</p>
+                        }}  className='flex p-2 mt-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
+                            <div className='flex flex-row w-full justify-between'>
+                                <p className='text-2xl'>{newTask.taskName}</p>
+                                <button onClick={()=>{
+                                    deleteTask(newTask.id)
+                                }} className='flex items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                            </div>
+
                             <p>{newTask.taskDesc}</p>
                             
                         </div>})}
@@ -121,13 +132,21 @@ const todo = () => {
                     </div>
 
                     <div  onDragOver={draggable} onDrop={()=>{ displayTaskInProgress(), draggedFunctionality("inProgress")}} className='border-2 w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
-                        <p className='flex px-2 mb-3 py-1 justify-center bg-yellow-200 text-yellow-800 rounded-xl'>In Progress</p>
+                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-yellow-200 rounded-xl  w-full'>
+                            <p className='flex px-2 text-yellow-800'>In Progress</p>
+                            <p>{findInProgressTask.length}</p>
+                        </div>
                         {showTaskInProgress && 
 
                         findInProgressTask.map((newTask)=>{
                         return <div draggable={true}  onDragStart={()=>{setdraggedId(newTask.id)}}  
-                        className='flex p-2 border mb-3 rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
-                            <p className='text-2xl'>{newTask.taskName}</p>
+                        className='flex p-2 border mt-3 rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
+                            <div className='flex flex-row w-full justify-between'>
+                                <p className='text-2xl'>{newTask.taskName}</p>
+                                <button onClick={()=>{
+                                    deleteTask(newTask.id)
+                                }} className='flex items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                            </div>
                             <p>{newTask.taskDesc}</p>
                            
                             
@@ -136,13 +155,21 @@ const todo = () => {
                     </div>
 
                     <div onDragOver={draggable} onDrop={()=>{ displayTaskCompleted(), draggedFunctionality("completed")}} className='border-2 w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto p-2 flex-col gap-4'>
-                        <p className='flex mb-3 px-2 w- py-1 justify-center bg-green-200 text-green-800 rounded-xl'>Completed</p>
+                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-green-200 rounded-xl w-full'>
+                            <p className='flex px-2 text-green-800'>Completed</p>
+                            <p>{findCompletedTask.length}</p>
+                        </div>
                         {showTaskCompleted && 
 
                         findCompletedTask.map((newTask)=>{
                         return <div draggable={true} onDragStart={()=>{setdraggedId(newTask.id)}}
-                        className='flex p-2 mb-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
-                            <p className='text-2xl'>{newTask.taskName}</p>
+                        className='flex p-2 mt-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask.id} >
+                            <div className='flex flex-row w-full justify-between'>
+                                <p className='text-2xl'>{newTask.taskName}</p>
+                                <button onClick={()=>{
+                                    deleteTask(newTask.id)
+                                }} className='flex items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                            </div>
                             <p>{newTask.taskDesc}</p>
                             
                         </div>})}
@@ -153,7 +180,7 @@ const todo = () => {
                     <div className='flex w-[77vw] h-[76vh]  fixed z-50 items-center justify-center bg-blue-100 '>
 
                         <form onSubmit={(e)=>{e.preventDefault()}}>
-                            <div className='py-5 flex flex-col   border-2 h-auto px-10 rounded bg-gray-300 gap-10'>
+                            <div className='py-5 flex flex-col  border-2 h-auto px-10 rounded bg-gray-300 gap-10'>
                                 <p className='text-3xl text-black'>Enter Task Info</p>
                                 <input value={taskName} onChange={StoreTaskName} placeholder='Enter Task Name ' type='text' className='p-2  border rounded'></input>
                                 <input value={taskDesc} onChange={StoreTaskDesc} placeholder='Enter Task Description' type='text' className='p-2 border rounded '></input>
@@ -178,4 +205,4 @@ const todo = () => {
   )
 }
 
-export default todo
+export default Todo
