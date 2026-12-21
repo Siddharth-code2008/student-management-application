@@ -6,7 +6,7 @@ import mongoose from "mongoose"
 import router from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser"
 import cors from "cors"
-
+import todoRouter from "./routes/todo.routes.js";
 
 export const app = express();
 app.use(express.json())
@@ -18,9 +18,7 @@ app.use(cors({
 
 
 app.use("/api/auth", router)
+app.use("/api/todo", todoRouter)
+
 
 connectDB()
-
-
-
-
