@@ -3,11 +3,11 @@ import mongoose from "mongoose"
 const taskSchema = new mongoose.Schema({
     taskName: {
         type: String,
-        required: true
+        required: [true, "Name is mandatory"]
     },
     taskDesc:{
         type: String,
-        required: true,
+        required: [true, "Description is mandatory"]
     },
     status:{
         type: String,

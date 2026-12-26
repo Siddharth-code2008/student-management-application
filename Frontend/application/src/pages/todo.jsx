@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react'
-import Navbar from "../components/navbar.jsx"
-import { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios'
+import Sidebar from '../components/sidebar'
+import { Pickaxe, ListCheck, SquareCheckBig, Trash  } from 'lucide-react'
 
 const Todo = () => {
+    
     useEffect(()=>{
         getStoreTaskData()
     },[])
+
     const [allTask, setAllTask] = useState([])
 
     const[task, setTasks] =  useState(false)
@@ -28,8 +30,7 @@ const Todo = () => {
     const [taskDesc, setTaskDesc] = useState('')
 
     const StoreTaskDesc = (e)=>{
-        setTaskDesc(e.target.value )
-
+        setTaskDesc(e.target.value)
     }
     
     const draggable = (e)=>{e.preventDefault()} 
@@ -124,56 +125,57 @@ const Todo = () => {
     }
 
   return (
-    <div className='w-full' >
-        <Navbar/>
-        <div className='flex flex-row justify-between p-2'>
-            <div className='flex bg-white rounded  min-h-[80vh]  w-[20vw]'></div>
+    <div className='w-screen h-screen' >
+        <div className='flex flex-row w-full h-full '>
+            <Sidebar/>
 
-            <div className='flex flex-col  p-2 w-[80vw]'>
+            <div className='flex flex-col  w-[80vw]'>
                 
-                <div className='flex justify-between  w-full '>
-                    <p className='text-3xl font-bold'>Task Manager</p>
-                    <button onClick= {taskHandle} className='flex h-[7vh] justify-center  px-4 rounded-xl  items-center p-2 bg-green-600 hover:cursor-pointer text-white '>Create +</button>
+                <div className='flex justify-between items-center w-full p-2'>
+                    <div className='flex flex-col pl-2 gap-2'>
+                        <p className='text-4xl font-bold'>Task Manager</p>
+                        <p className='text-xl text-gray-800'>Manage your Tasks and stays productive</p>
+                    </div>
+                    <button onClick= {taskHandle} className='flex h-[7vh]  justify-center  px-4 rounded-xl  items-center p-2 bg-purple-400 hover:cursor-pointer text-white '> + Create Task </button>
                     
                 </div>
 
-                <div className='flex rounded mt-2 h-[80vh] p-4 bg-white gap-5  flex-row justify-between  w-full '>
+                <div className='flex rounded  h-[90vh] p-4 bg-white gap-5  flex-row justify-between  w-full '>
 
-                    <div onDragOver={draggable} onDrop={()=>{ setTaskStatus("todo")}}  className='border-2  w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
+                    <div onDragOver={draggable} onDrop={()=>{ setTaskStatus("todo")}}  className='  w-[40vw] h-full bg-red-200  rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
 
-                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-red-200 rounded-xl  w-full'>
-                            <p className='flex px-2 text-red-800'>To Do</p>
-                            <p>{findTodoTask.length}</p>
+                        <div className='flex flex-row gap-2 '>
+                            <p className='font-semibold text-xl flex items-center gap-2' ><ListCheck size={30}  />To Do</p>
+                            <p className='font-semibold text-xl'>({findTodoTask.length})</p>
                         </div>
                         {
                         findTodoTask.map((newTask)=>{
                         return <div draggable={true}  onDragStart={()=>{
                              setTaskId(newTask._id)
-                        }}  className='flex p-2 mt-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask._id} >
-                            <div className='flex flex-row w-full justify-between'>
+                        }}  className='flex p-2 mt-3 bg-red-300 rounded min-h-[15vh]  flex-col w-full gap-2 h-auto  ' key={newTask._id} >
+                            <div className='flex flex-row h-auto w-full justify-between'>
                                 <p className='text-2xl'>{newTask.taskName}</p>
                                 <button onClick={()=>{ deleteTask(newTask._id)
-                                }} className='flex cursor-pointer items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                                }} className=' cursor-pointer  text-red-500'><Trash size={20} /></button>
                             </div>
 
-                            <p>{newTask.taskDesc}</p>
+                            <p >{newTask.taskDesc}</p>
                             
                         </div>})}
-                  
                     </div>
 
-                    <div  onDragOver={draggable} onDrop={()=>{setTaskStatus("inProgress")}} className='border-2 w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
-                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-yellow-200 rounded-xl  w-full'>
-                            <p className='flex px-2 text-yellow-800'>In Progress</p>
-                            <p>{findInProgressTask.length}</p>
+                    <div  onDragOver={draggable} onDrop={()=>{setTaskStatus("inProgress")}} className=' w-[40vw] h-full bg-yellow-200  rounded-xl scrollbar-thin  overflow-y-auto flex-col gap-4 p-2'>
+                        <div className='flex flex-row gap-2'>
+                            <p className='font-semibold flex items-center gap-2 text-xl'><Pickaxe size={30} />In Progress</p>
+                            <p className='font-semibold text-xl'>({findInProgressTask.length})</p>
                         </div>
                         {findInProgressTask.map((newTask)=>{
                         return <div draggable={true}  onDragStart={()=>{ setTaskId(newTask._id)}}  
-                        className='flex p-2 border mt-3 rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask._id} >
+                        className='flex p-2 bg-yellow-300 mt-3 rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask._id} >
                             <div className='flex flex-row w-full justify-between'>
                                 <p className='text-2xl'>{newTask.taskName}</p>
                                 <button onClick={()=>{deleteTask(newTask._id)
-                                }} className='flex cursor-pointer items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                                }} className=' cursor-pointer  text-red-500'><Trash size={20} /></button>
                             </div>
                             <p>{newTask.taskDesc}</p>
                            
@@ -182,19 +184,20 @@ const Todo = () => {
                         
                     </div>
 
-                    <div onDragOver={draggable} onDrop={()=>{ setTaskStatus("completed")}} className='border-2 w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto p-2 flex-col gap-4'>
-                        <div className='flex flex-row justify-between items-center py-1 px-2  bg-green-200 rounded-xl w-full'>
-                            <p className='flex px-2 text-green-800'>Completed</p>
-                            <p>{findCompletedTask.length}</p>
+                    <div onDragOver={draggable} onDrop={()=>{ setTaskStatus("completed")}} className='bg-green-200 w-[40vw] h-full rounded-xl scrollbar-thin  overflow-y-auto p-2 flex-col gap-4'>
+                        <div className='flex flex-row gap-2'>
+
+                            <p  className='font-semibold flex items-center gap-2 text-xl' ><SquareCheckBig size={30} />Completed</p>
+                            <p  className='font-semibold text-xl' >({findCompletedTask.length})</p>
                         </div>
                         {
 
                         findCompletedTask.map((newTask)=>{
                         return <div draggable={true} onDragStart={()=>{ setTaskId(newTask._id)}}
-                        className='flex p-2 mt-3 border rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask._id} >
+                        className='flex p-2 mt-3 bg-green-300 rounded h-[15vh]  flex-col w-full gap-3  ' key={newTask._id} >
                             <div className='flex flex-row w-full justify-between'>
                                 <p className='text-2xl'>{newTask.taskName}</p>
-                                <button onClick={()=>{deleteTask(newTask._id)}} className='flex cursor-pointer items-center justify-center text-sm px-3  py-1 text-white rounded-2xl  bg-red-500 '>Delete</button>
+                                <button onClick={()=>{deleteTask(newTask._id)}} className=' cursor-pointer  text-red-500'><Trash size={20} /></button>
                             </div>
                             <p>{newTask.taskDesc}</p>
                             
